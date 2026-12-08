@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1분 무료 진단 | 진로·학생부·자소서 / 정부지원사업 사업계획서</title>
+<meta name="description" content="6문항 1분 진단으로 진로·학생부·자소서 준비도, 정부지원사업 사업계획서(PSST) 준비도를 바로 확인하세요. 결과를 복사해 상담 채팅에 붙여넣으면 맞춤 피드백을 받을 수 있습니다.">
+<meta name="theme-color" content="#0b1b3a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="1분 무료 진단 — 진로·학생부·자소서 / 사업계획서(PSST)">
+<meta property="og:description" content="6문항으로 준비도를 점수로 확인하고, 먼저 손볼 3가지를 받아보세요. 결과는 그대로 복사해서 상담 채팅에 붙여넣을 수 있습니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231e40af'/%3E%3Cpath d='M20 34l8 8 16-18' stroke='%23fff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --navy:#0b1b3a;
+    --primary:#1e40af;
+    --primary-2:#3b82f6;
+    --accent:#0ea5b7;
+    --ink:#101828;
+    --sub:#5b6478;
+    --line:#e4e7ec;
+    --soft:#f4f6fa;
+    --ok:#12805c;
+    --warn:#c2410c;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",system-ui,"Segoe UI",Roboto,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 500px at 80% -10%, #e8effc 0%, rgba(232,239,252,0) 60%),
+      radial-gradient(900px 460px at -10% 10%, #e7f7f6 0%, rgba(231,247,246,0) 55%),
+      #f7f9fc;
+    -webkit-text-size-adjust:100%;
+    line-height:1.55;
+    min-height:100vh;
+  }
+  .app{max-width:520px;margin:0 auto;padding:0 16px calc(28px + env(safe-area-inset-bottom))}
+  @media (min-width:820px){
+    .app{margin:28px auto;padding:0 0 32px;background:#fff;border-radius:24px;
+      box-shadow:0 1px 2px rgba(16,24,40,.05),0 24px 60px -24px rgba(16,24,40,.22);overflow:hidden}
+    header{padding:22px 20px 4px}
+  }
+
+  /* header */
+  header{padding:20px 0 4px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(140deg,#1e40af,#0ea5b7);
+    display:grid;place-items:center;flex:0 0 auto;box-shadow:0 6px 14px -6px rgba(30,64,175,.6)}
+  .mark svg{width:20px;height:20px}
+  .brand b{font-size:17px;letter-spacing:-.2px}
+  .brand span{font-size:12px;color:var(--sub);display:block;margin-top:-2px}
+  h1.title{font-size:22px;line-height:1.35;letter-spacing:-.5px;margin:16px 0 6px}
+  .lead{font-size:14px;color:var(--sub);margin:0}
+  .profile{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .profile i{font-style:normal;font-size:11.5px;color:#31405f;background:#eef2f9;border:1px solid #dfe6f2;
+    padding:5px 9px;border-radius:999px;white-space:nowrap}
+
+  /* tabs */
+  .tabs{position:sticky;top:0;z-index:30;display:flex;gap:6px;padding:10px 0;margin-top:14px;
+    background:rgba(247,249,252,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  @media (min-width:820px){.tabs{background:rgba(255,255,255,.94);padding-left:20px;padding-right:20px}}
+  .tabs button{
+    flex:1 1 0;min-height:46px;border:1px solid var(--line);background:#fff;color:#44506b;
+    font:inherit;font-size:12.5px;font-weight:600;border-radius:12px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:5px;padding:6px 8px;line-height:1.25;
+    transition:background .16s,border-color .16s,color .16s,box-shadow .16s}
+  .tabs button[aria-selected="true"]{
+    color:#fff;border-color:transparent;background:linear-gradient(140deg,var(--primary),#2563a8);
+    box-shadow:0 8px 18px -10px rgba(30,64,175,.9)}
+  .tabs button .tick{display:none;font-size:11px;opacity:.9}
+
+  /* panels */
+  .panel{padding:0 0 8px}
+  @media (min-width:820px){.panel{padding:4px 20px 24px}}
+  .card{background:#fff;border:1px solid #eaeef5;border-radius:var(--radius);padding:18px;
+    box-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 30px -22px rgba(16,24,40,.35)}
+  @media (min-width:820px){.card{box-shadow:none;background:#fbfcfe}}
+
+  .intro-list{list-style:none;margin:14px 0 18px;padding:0;display:grid;gap:9px}
+  .intro-list li{display:flex;gap:9px;font-size:13.5px;color:#3b4762}
+  .intro-list li b{color:var(--ink);font-weight:600}
+  .dot{flex:0 0 auto;width:18px;height:18px;border-radius:50%;background:#eaf1ff;color:var(--primary);
+    display:grid;place-items:center;font-size:11px;font-weight:700;margin-top:2px}
+
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;
+    border:none;border-radius:14px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;
+    background:linear-gradient(140deg,var(--primary),#2563a8);color:#fff;
+    box-shadow:0 10px 22px -12px rgba(30,64,175,.95);transition:transform .1s,filter .16s}
+  .btn:active{transform:scale(.985);filter:brightness(.97)}
+  .btn.ghost{background:#fff;color:#38445e;border:1px solid var(--line);box-shadow:none;font-weight:600;min-height:46px;font-size:14.5px}
+  .btn.copy{background:linear-gradient(140deg,#0f766e,#0ea5b7);box-shadow:0 10px 22px -12px rgba(13,148,136,.95)}
+  .hint{font-size:11.5px;color:#8a93a6;text-align:center;margin:10px 0 0}
+
+  /* progress */
+  .prog{margin:2px 0 14px}
+  .prog .row{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--sub);margin-bottom:7px}
+  .prog .row b{color:var(--primary);font-weight:700;font-size:12.5px}
+  .bar{height:6px;border-radius:99px;background:#e9edf5;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,var(--primary),#0ea5b7);transition:width .3s cubic-bezier(.2,.8,.2,1)}
+
+  .qno{font-size:11.5px;font-weight:700;color:var(--accent);letter-spacing:.4px}
+  .q{font-size:17.5px;font-weight:700;line-height:1.45;letter-spacing:-.3px;margin:6px 0 16px}
+  .opts{display:grid;gap:9px}
+  .opt{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;font:inherit;
+    font-size:15px;line-height:1.45;color:#2b3550;background:#fff;border:1.5px solid #e3e8f1;
+    border-radius:13px;padding:13px 13px;cursor:pointer;min-height:52px;
+    transition:border-color .14s,background .14s,box-shadow .14s}
+  .opt .k{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#f1f4f9;color:#66708a;
+    display:grid;place-items:center;font-size:11.5px;font-weight:700;margin-top:1px;transition:.14s}
+  .opt:active{background:#f6f9ff}
+  .opt.sel{border-color:var(--primary);background:#f2f7ff;box-shadow:0 0 0 3px rgba(30,64,175,.1)}
+  .opt.sel .k{background:var(--primary);color:#fff}
+  .navrow{display:flex;gap:8px;margin-top:14px}
+  .navrow .btn{min-height:44px;font-size:14px}
+
+  /* result */
+  .scorewrap{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:4px}
+  .ring{position:relative;width:150px;height:150px}
+  .ring svg{transform:rotate(-90deg);width:150px;height:150px}
+  .ring .val{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+  .ring .val b{font-size:40px;line-height:1;letter-spacing:-1.5px}
+  .ring .val small{display:block;font-size:11.5px;color:#8a93a6;margin-top:4px;letter-spacing:.3px}
+  .band{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;
+    padding:6px 12px;border-radius:999px;margin-top:12px}
+  .band.good{background:#e7f7f0;color:#0d6b4d}
+  .band.mid{background:#fff4e5;color:#a4551a}
+  .band.low{background:#fdecec;color:#a52a2a}
+  .bandnote{font-size:13px;color:var(--sub);margin:10px 6px 0;line-height:1.6}
+
+  h2.sec{font-size:13px;letter-spacing:.2px;color:#5b6478;font-weight:700;margin:22px 0 10px;
+    display:flex;align-items:center;gap:7px}
+  h2.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font-size:12.5px;font-weight:600;color:#0d6b4d;background:#e9f8f1;border:1px solid #cdeee0;
+    padding:6px 10px;border-radius:9px}
+  .chip.neutral{color:#475467;background:#f2f4f7;border-color:#e4e7ec}
+
+  .fix{display:flex;gap:11px;padding:13px 0;border-top:1px dashed #e6eaf2}
+  .fix:first-of-type{border-top:none;padding-top:4px}
+  .fix .n{flex:0 0 auto;width:24px;height:24px;border-radius:8px;background:#fff1f0;color:#c2410c;
+    display:grid;place-items:center;font-size:12px;font-weight:800;margin-top:1px}
+  .fix b{display:block;font-size:14.5px;margin-bottom:3px;letter-spacing:-.2px}
+  .fix p{margin:0;font-size:13px;color:var(--sub);line-height:1.55}
+  .fix p:empty{display:none}
+  .fix.fix-ok .n{background:#e9f8f1;color:#0d6b4d}
+
+  .bars{display:grid;gap:9px}
+  .brow{display:grid;grid-template-columns:1fr auto;gap:6px 10px;font-size:12.5px;color:#414d68}
+  .brow .track{grid-column:1/-1;height:7px;border-radius:99px;background:#eef1f7;overflow:hidden}
+  .brow .track i{display:block;height:100%;border-radius:99px;background:#c7d4ea}
+  .brow.hi .track i{background:linear-gradient(90deg,#12805c,#35c48f)}
+  .brow.lo .track i{background:linear-gradient(90deg,#c2410c,#f59e42)}
+  .brow em{font-style:normal;color:#8a93a6;font-size:11.5px}
+
+  .stage{border:1px solid #d9e4f7;background:linear-gradient(160deg,#f4f8ff,#f0fbfa);
+    border-radius:14px;padding:15px}
+  .stage .tag{font-size:11px;font-weight:800;letter-spacing:.4px;color:var(--primary);text-transform:uppercase}
+  .stage h3{margin:6px 0 6px;font-size:16.5px;letter-spacing:-.3px}
+  .stage p{margin:0 0 10px;font-size:13.5px;color:#3f4b66}
+  .stage ul{margin:0;padding-left:18px;font-size:13px;color:#4a5671}
+  .stage ul li{margin:3px 0}
+  .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
+  .meta span{font-size:11.5px;color:#31405f;background:#fff;border:1px solid #dbe4f3;padding:4px 8px;border-radius:8px}
+
+  .cta{margin-top:20px;border:1px solid #e3e8f1;background:#fff;border-radius:14px;padding:15px}
+  .cta h3{margin:0 0 4px;font-size:15px;letter-spacing:-.2px}
+  .cta p{margin:0 0 12px;font-size:12.5px;color:var(--sub)}
+  .cta .btn+.btn{margin-top:8px}
+
+  .fallback{margin-top:10px;display:none}
+  .fallback.show{display:block}
+  .fallback textarea{width:100%;height:150px;font:inherit;font-size:12.5px;line-height:1.5;
+    border:1px solid var(--line);border-radius:10px;padding:10px;color:#33405c;background:#fbfcfe;resize:vertical}
+  .fallback p{margin:8px 0 0;font-size:11.5px;color:#8a93a6}
+
+  footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:#8a93a6;line-height:1.7}
+  footer b{color:#5b6478;font-weight:600}
+  @media (min-width:820px){footer{padding:16px 20px 22px;margin-top:8px}}
+
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:80;
+    background:rgba(15,23,42,.94);color:#fff;font-size:13px;font-weight:600;padding:11px 16px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;max-width:88vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .fade{animation:fade .26s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span>
+        <b>1분 진단</b>
+        <span>6문항 · 결과 즉시 · 무료</span>
+      </span>
+    </div>
+    <div class="profile" aria-label="진행자 소개">
+      <i>(주)와투비에듀 캠프 총괄 팀장</i>
+      <i>해외영업(독일·유럽)</i>
+      <i>예비창업 컨설팅</i>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="진단 선택">
+    <button role="tab" id="tab-career" aria-controls="panel-career" aria-selected="true" data-tab="career">
+      <span aria-hidden="true">🎓</span> 진로·학생부·자소서
+    </button>
+    <button role="tab" id="tab-startup" aria-controls="panel-startup" aria-selected="false" data-tab="startup">
+      <span aria-hidden="true">🚀</span> 사업계획서(PSST)
+    </button>
+  </nav>
+
+  <main>
+    <section class="panel" id="panel-career" role="tabpanel" aria-labelledby="tab-career"></section>
+    <section class="panel" id="panel-startup" role="tabpanel" aria-labelledby="tab-startup" hidden></section>
+  </main>
+
+  <footer>
+    <b>진행</b> 오광호 · (주)와투비에듀 캠프 총괄 팀장 · 해외영업(독일·유럽) · 예비창업 컨설팅<br>
+    이 페이지의 진단은 참고용이며, 결과는 입력한 기기 안에서만 계산됩니다. 개인정보를 수집·저장하지 않습니다.
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 진단 데이터 ---------- */
+  var QUIZ = {
+    career: {
+      key:"career",
+      icon:"🎓",
+      title:"진로·학생부·자소서 1분 진단",
+      subject:"중·고등학생 · 학부모 · 대입/취업 준비생",
+      lead:"6문항으로 지금 준비 상태를 점수로 확인하고, 먼저 손봐야 할 3가지를 알려드립니다.",
+      scoreLabel:"준비도 점수",
+      intro:[
+        ["누가 보면 좋나요","진로를 정했는데 학생부·자소서로 엮는 게 막막한 학생과 학부모"],
+        ["무엇을 보나요","진로 방향 · 학생부 연계 · 교과 위치 · 자소서 소재 · 실행 루틴 · 피드백"],
+        ["결과로 뭘 받나요","준비도 점수, 강점, 보완 포인트 3가지, 지금 시작할 코칭 단계"]
+      ],
+      questions:[
+        { dim:"진로 방향", tip:"목표 진로·전공이 구체적일수록 학생부 설계가 쉬워집니다.",
+          q:"지금 목표로 하는 진로(전공·직업)가 어느 정도 정해져 있나요?",
+          opts:[
+            {t:"구체적으로 정했고, 왜 그 길인지도 설명할 수 있어요", s:3, tag:"진로 방향이 명확함"},
+            {t:"대략적인 계열(예: 의료·공학·경영)은 정했어요", s:2, tag:"계열 수준까지 정함"},
+            {t:"관심 분야는 있지만 진로로 연결하진 못했어요", s:1, tag:"관심사와 진로가 분리됨"},
+            {t:"아직 잘 모르겠어요", s:0, tag:"진로 탐색이 먼저 필요함"}
+          ]},
+        { dim:"학생부 연계", tip:"활동의 개수보다 '한 줄기'로 이어지는지가 평가됩니다.",
+          q:"학생부 활동(동아리·세특·봉사)이 진로와 같은 방향으로 이어지고 있나요?",
+          opts:[
+            {t:"한 가지 주제로 2년 이상 쌓이고 있어요", s:3, tag:"활동이 한 줄기로 축적됨"},
+            {t:"최근 1년 정도는 진로와 연결돼 있어요", s:2, tag:"최근 활동은 연계됨"},
+            {t:"활동은 많은데 서로 연결이 안 돼요", s:1, tag:"활동이 흩어져 있음"},
+            {t:"활동 기록을 거의 못 쌓았어요", s:0, tag:"활동 기록이 비어 있음"}
+          ]},
+        { dim:"교과·기준 파악", tip:"기준과 내 위치를 숫자로 아는 것이 전략의 출발점입니다.",
+          q:"지원하려는 대학·회사가 요구하는 기준(내신·어학·자격)과 내 현재 위치를 파악하고 있나요?",
+          opts:[
+            {t:"전형별 기준과 내 위치를 숫자로 알고 있어요", s:3, tag:"기준과 내 위치를 수치로 파악"},
+            {t:"대략 어느 정도인지는 알고 있어요", s:2, tag:"대략적인 수준은 파악"},
+            {t:"기준은 알지만 내 위치는 잘 몰라요", s:1, tag:"기준 대비 내 위치가 불명확"},
+            {t:"아직 확인해 본 적 없어요", s:0, tag:"기준 확인 전 단계"}
+          ]},
+        { dim:"자소서 소재", tip:"상황-행동-결과로 정리된 경험 3개면 대부분의 문항을 커버합니다.",
+          q:"자기소개서·면접에서 쓸 '나만의 경험'이 정리돼 있나요?",
+          opts:[
+            {t:"경험 3개 이상을 상황-행동-결과로 정리해 뒀어요", s:3, tag:"경험 소재가 문서로 정리됨"},
+            {t:"경험은 있는데 말로만 할 수 있고 글로는 안 썼어요", s:2, tag:"소재는 있으나 글이 없음"},
+            {t:"쓸 만한 경험이 잘 떠오르지 않아요", s:1, tag:"소재 발굴이 필요함"},
+            {t:"아직 아무것도 준비하지 않았어요", s:0, tag:"자소서 준비 전 단계"}
+          ]},
+        { dim:"실행 루틴", tip:"꾸준한 기록은 학생부·자소서의 '근거'가 됩니다.",
+          q:"진로 준비를 위해 지금 하고 있는 꾸준한 루틴이 있나요?",
+          opts:[
+            {t:"주 단위 루틴(기록·탐구·독서 등)을 3개월 이상 지키고 있어요", s:3, tag:"3개월 이상 루틴 유지"},
+            {t:"최근에 시작했고 아직 1~2개월이에요", s:2, tag:"루틴을 막 시작함"},
+            {t:"계획은 세웠는데 거의 못 지켜요", s:1, tag:"계획 대비 실행이 약함"},
+            {t:"따로 하고 있는 게 없어요", s:0, tag:"실행 루틴 없음"}
+          ]},
+        { dim:"피드백", tip:"객관적 검토 한 번이 혼자 쓴 열 번보다 빠릅니다.",
+          q:"내 학생부·자소서를 객관적으로 봐 줄 사람(선생님·전문가)에게 피드백을 받고 있나요?",
+          opts:[
+            {t:"정기적으로 받고 있고, 지적 사항을 반영해요", s:3, tag:"정기 피드백 + 반영"},
+            {t:"가끔 받지만 반영은 잘 못 해요", s:2, tag:"피드백이 간헐적임"},
+            {t:"받아 본 적이 거의 없어요", s:1, tag:"검토 경험이 거의 없음"},
+            {t:"전혀 없어요", s:0, tag:"검토받은 적 없음"}
+          ]}
+      ],
+      bands:[
+        {min:85, cls:"good", label:"마무리 단계",
+         note:"제출 직전 점검만 남았습니다. 문장 다듬기와 일정 확인 중심으로 1회 점검이면 충분합니다."},
+        {min:70, cls:"good", label:"완성도 높이는 단계",
+         note:"방향은 잡혔습니다. 자소서·면접 문장의 완성도와 증빙 정리가 최종 결과를 가릅니다."},
+        {min:40, cls:"mid", label:"설계가 필요한 단계",
+         note:"활동은 쌓였지만 '연결'과 '증명'이 비어 있습니다. 스토리 설계를 먼저 하는 편이 빠릅니다."},
+        {min:0, cls:"low", label:"시작 단계",
+         note:"지금은 점수보다 방향입니다. 1단계부터 순서대로 잡으면 3개월 안에 충분히 뒤집힙니다."}
+      ],
+      stages:[
+        {min:85, step:"4단계", name:"마감 점검 · 최종 첨삭", rounds:"1회 · 60~90분",
+         desc:"내용을 새로 쓰기보다 이미 있는 것을 조여서 제출 가능한 상태로 만듭니다.",
+         todo:["전형 일정·제출 서류 체크리스트 점검","자소서 문장 압축(중복·수식어 제거)","면접 예상 질문 10개 최종 리허설"]},
+        {min:70, step:"3단계", name:"자소서·면접 완성", rounds:"2회 · 회당 90분",
+         desc:"정리된 경험을 문항에 맞춰 배치하고, 말로 했을 때 설득되는지 확인합니다.",
+         todo:["문항별 소재 배분표 만들기","초안 첨삭(구조·근거·문장)","예상 질문 10개 답변 구조 잡기"]},
+        {min:40, step:"2단계", name:"학생부 스토리 설계", rounds:"2~3회 · 회당 90분",
+         desc:"흩어진 활동을 한 줄기 주제로 묶고, 세특·자소서에 쓸 경험을 문서로 만듭니다.",
+         todo:["활동 목록 → 주제 1~2개로 묶기","경험 3개를 상황-행동-결과로 정리","세특·자소서 문장 초안 만들기"]},
+        {min:0, step:"1단계", name:"진로 방향 세우기", rounds:"1~2회 · 회당 60~90분",
+         desc:"점수를 올리기 전에 '왜 이 길인지' 문장을 확보하는 단계입니다.",
+         todo:["관심 키워드 3개 뽑기","키워드 → 직무·전공·학과 연결표","지원 전형(수시/정시/취업) 후보 3개 정리"]}
+      ]
+    },
+
+    startup: {
+      key:"startup",
+      icon:"🚀",
+      title:"정부지원사업 사업계획서(PSST) 1분 진단",
+      subject:"예비창업자 · 초기창업자(창업 3년 이내)",
+      lead:"6문항으로 PSST 구조와 증빙 준비도를 점검하고, 서류에서 탈락하기 쉬운 지점 2곳을 알려드립니다.",
+      scoreLabel:"준비도 점수",
+      intro:[
+        ["누가 보면 좋나요","지원사업 공고는 봤는데 사업계획서 목차에서 멈춘 예비·초기창업자"],
+        ["무엇을 보나요","문제인식 · 시장/경쟁 근거 · 실현가능성 · 성장전략 · 팀구성 · 증빙"],
+        ["결과로 뭘 받나요","100점 환산 준비도, 탈락 리스크 TOP 2, 지금 시작할 컨설팅 단계"]
+      ],
+      questions:[
+        { dim:"문제인식", tip:"PSST의 P. '누가, 어떤 상황에서, 무엇이 불편한가'가 한 문장이어야 합니다.",
+          q:"해결하려는 문제와 그 문제를 겪는 고객이 한 문장으로 정리되나요?",
+          opts:[
+            {t:"고객·상황·불편이 숫자와 사례로 정리돼 있어요", s:3, tag:"문제 정의가 수치·사례로 정리됨"},
+            {t:"고객은 명확한데 규모·사례는 아직이에요", s:2, tag:"고객은 명확, 근거가 부족"},
+            {t:"문제는 알겠는데 고객이 넓게 퍼져 있어요", s:1, tag:"타깃 고객이 넓게 퍼져 있음"},
+            {t:"아직 문제 정의가 흔들려요", s:0, tag:"문제 정의가 미정"}
+          ]},
+        { dim:"시장·경쟁 근거", tip:"시장 규모와 경쟁사 비교표는 실현가능성 항목의 기본 자료입니다.",
+          q:"시장 규모와 경쟁사(대체재)를 자료로 설명할 수 있나요?",
+          opts:[
+            {t:"시장 규모 추정과 경쟁사 3곳 이상 비교표가 있어요", s:3, tag:"시장·경쟁 비교표 보유"},
+            {t:"조사는 했는데 문서로 정리하진 못했어요", s:2, tag:"조사는 했으나 문서화 전"},
+            {t:"경쟁사는 몇 개 아는데 시장 규모는 몰라요", s:1, tag:"시장 규모 파악 부족"},
+            {t:"아직 조사하지 않았어요", s:0, tag:"시장 조사 전 단계"}
+          ]},
+        { dim:"실현가능성", tip:"PSST의 S(Solution). 범위·일정·비용이 있으면 '말'이 '계획'이 됩니다.",
+          q:"제품·서비스 구현 계획이 일정과 비용까지 정리돼 있나요?",
+          opts:[
+            {t:"개발 범위·일정·견적(또는 자체 계획)이 문서로 있어요", s:3, tag:"범위·일정·비용 문서화 완료"},
+            {t:"기능은 정리됐고 일정·비용은 대략적이에요", s:2, tag:"기능 정리, 일정·비용은 개략"},
+            {t:"아이디어·기획 단계예요", s:1, tag:"기획 단계에 머묾"},
+            {t:"아직 구체화하지 못했어요", s:0, tag:"구체화 전 단계"}
+          ]},
+        { dim:"성장전략", tip:"PSST의 S(Scale-up). '누가, 얼마에, 어떻게' 사는지가 있어야 합니다.",
+          q:"수익모델과 첫 고객 확보 방법이 정해져 있나요?",
+          opts:[
+            {t:"가격·판매경로·첫 10명 확보 계획이 있어요", s:3, tag:"가격·판로·초기고객 계획 보유"},
+            {t:"수익모델은 정했고 판로는 아직이에요", s:2, tag:"수익모델만 정함"},
+            {t:"무료로 먼저 하고 나중에 생각할 단계예요", s:1, tag:"수익모델 미정"},
+            {t:"수익모델을 아직 못 정했어요", s:0, tag:"수익 구조 없음"}
+          ]},
+        { dim:"팀구성", tip:"PSST의 T. 역할이 겹치거나 비어 있으면 역량 평가에서 감점됩니다.",
+          q:"창업 팀(또는 1인 창업의 내 역량)이 역할로 정리돼 있나요?",
+          opts:[
+            {t:"역할·경력이 적힌 팀 소개와 이력이 준비돼 있어요", s:3, tag:"팀 소개·이력 준비 완료"},
+            {t:"1인 창업인데 내 강점과 부족한 부분을 정리했어요", s:2, tag:"1인 창업 역량 정리됨"},
+            {t:"팀은 있는데 역할이 겹치거나 비어 있어요", s:1, tag:"역할 중복·공백 존재"},
+            {t:"팀 구성을 아직 못 했어요", s:0, tag:"팀 구성 전 단계"}
+          ]},
+        { dim:"증빙 준비도", tip:"인터뷰·의향서·시제품 사진 같은 작은 증빙이 계획을 사실로 만들어 줍니다.",
+          q:"사업계획서에 붙일 증빙(계약·인터뷰·수상·시제품·매출)이 있나요?",
+          opts:[
+            {t:"3종 이상 있고 문서·사진으로 남아 있어요", s:3, tag:"증빙 3종 이상 확보"},
+            {t:"1~2종 있고 정리돼 있어요", s:2, tag:"증빙 1~2종 보유"},
+            {t:"있긴 한데 자료로 남아 있지 않아요", s:1, tag:"증빙이 자료로 남지 않음"},
+            {t:"아직 없어요", s:0, tag:"증빙 없음"}
+          ]}
+      ],
+      bands:[
+        {min:85, cls:"good", label:"제출 가능 단계",
+         note:"구조와 근거가 갖춰졌습니다. 문장 압축과 발표(IR) 대비만 남았습니다."},
+        {min:70, cls:"good", label:"보강 단계",
+         note:"뼈대는 있습니다. 숫자·증빙·계획의 구체성이 최종 평가를 가릅니다."},
+        {min:40, cls:"mid", label:"구조화 단계",
+         note:"아이디어는 있지만 심사에서 '실행력'이 의심받는 구간입니다. 목차 구조화가 먼저입니다."},
+        {min:0, cls:"low", label:"초안 이전 단계",
+         note:"지금은 초안 이전입니다. 문제 정의와 고객 근거부터 2주 안에 잡는 것이 가장 효율적입니다."}
+      ],
+      risks:{
+        "문제인식":"문제가 추상적이면 '그래서 누가 돈을 내나'에서 막힙니다. 고객·상황·불편을 숫자와 사례로 바꾸는 것이 1순위입니다.",
+        "시장·경쟁 근거":"시장 규모와 경쟁사 비교가 없으면 실현가능성 항목에서 감점됩니다. 공공데이터·산업 리포트 2~3개면 충분합니다.",
+        "실현가능성":"개발 범위·일정·비용이 없으면 실행력이 의심받습니다. MVP 범위를 3개월 단위로 쪼개 견적과 함께 제시하세요.",
+        "성장전략":"수익모델이 '나중에'로 남으면 사업성 평가에서 후순위로 밀립니다. 첫 고객 10명을 만나는 경로를 문장으로 쓰세요.",
+        "팀구성":"역할이 겹치거나 비어 있으면 팀 역량 평가에서 감점됩니다. 비어 있는 자리는 채용·자문 계획으로 메우세요.",
+        "증빙 준비도":"증빙이 없으면 계획이 말로만 남습니다. 인터뷰·의향서·시제품 사진 같은 작은 증빙부터 모으세요."
+      },
+      stages:[
+        {min:85, step:"4단계", name:"최종 검토 · 발표 대비", rounds:"1회 · 90분",
+         desc:"제출 전 점검과 심사위원 앞에서의 5분 설명을 완성합니다.",
+         todo:["공고 요건·분량·양식 최종 점검","5분 발표 스크립트와 슬라이드 흐름","예상 질문(사업성·기술성) 대비"]},
+        {min:70, step:"3단계", name:"초안 첨삭 · 지표 보강", rounds:"2회 · 회당 90분",
+         desc:"심사위원 관점에서 문장을 줄이고, 부족한 숫자와 증빙을 붙입니다.",
+         todo:["항목별 배점 기준으로 초안 점검","시장·매출 근거 숫자 보강","문장 압축(중복·미사여구 제거)"]},
+        {min:40, step:"2단계", name:"PSST 목차 구조화 · 근거 수집", rounds:"2~3회 · 회당 90분",
+         desc:"4개 항목 목차에 맞춰 근거를 채우고 빈 칸을 없앱니다.",
+         todo:["PSST 4개 항목 목차 만들기","항목별 근거 자료 목록화","빈 칸(시장·일정·수익) 우선 채우기"]},
+        {min:0, step:"1단계", name:"문제 · 고객 정의 워크숍", rounds:"1회 · 90분",
+         desc:"한 장으로 고객·상황·불편·대안을 정리해 문제인식 초안을 만듭니다.",
+         todo:["고객 1명을 구체적으로 정의","불편을 숫자·사례로 바꾸기","기존 대체재와 다른 점 1문장"]}
+      ]
+    }
+  };
+
+  /* ---------- 상태 ---------- */
+  var state = {
+    career:{step:"intro", idx:0, answers:[], result:null},
+    startup:{step:"intro", idx:0, answers:[], result:null}
+  };
+  var active = "career";
+  var root = {
+    career: document.getElementById("panel-career"),
+    startup: document.getElementById("panel-startup")
+  };
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2400);
+  }
+
+  function el(tag, cls, html){
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+
+  /* ---------- 계산 ---------- */
+  function compute(cfg, answers){
+    var qs = cfg.questions, max = qs.length * 3, total = 0;
+    var dims = qs.map(function(q, i){
+      var pi = (answers[i] == null) ? q.opts.length - 1 : answers[i];
+      var opt = q.opts[pi] || q.opts[q.opts.length - 1];
+      total += opt.s;
+      return {dim:q.dim, i:i, s:opt.s, tip:q.tip, tag:opt.tag, chosen:opt.t};
+    });
+    var score = Math.round(total / max * 100);
+    var band = cfg.bands[0];
+    for (var i = 0; i < cfg.bands.length; i++){
+      if (score >= cfg.bands[i].min){ band = cfg.bands[i]; break; }
+    }
+    var asc = dims.slice().sort(function(a,b){ return (a.s - b.s) || (a.i - b.i); });
+    var desc = dims.slice().sort(function(a,b){ return b.s - a.s; });
+    return {
+      score: score, total: total, max: max, band: band, dims: dims, asc: asc, desc: desc,
+      strengths: desc.filter(function(d){ return d.s >= 2; }).slice(0,2),
+      fixes: asc.slice(0,3)
+    };
+  }
+
+  function stageFor(cfg, score){
+    var st = cfg.stages[0];
+    for (var i = 0; i < cfg.stages.length; i++){
+      if (score >= cfg.stages[i].min){ st = cfg.stages[i]; break; }
+    }
+    return st;
+  }
+
+  /* ---------- 화면 ---------- */
+  function render(key){
+    var cfg = QUIZ[key], st = state[key], host = root[key];
+    host.innerHTML = "";
+    if (st.step === "intro") return renderIntro(cfg, st, host);
+    if (st.step === "quiz") return renderQuiz(cfg, st, host);
+    return renderResult(cfg, st, host);
+  }
+
+  function renderIntro(cfg, st, host){
+    var card = el("div","card fade");
+    var h = el("h1","title", esc(cfg.title));
+    card.appendChild(h);
+    card.appendChild(el("p","lead", esc(cfg.subject + " · 약 1분")));
+    var ul = el("ul","intro-list");
+    cfg.intro.forEach(function(row){
+      var li = el("li");
+      li.appendChild(el("span","dot","•"));
+      li.appendChild(el("span",null,"<b>" + esc(row[0]) + "</b> — " + esc(row[1])));
+      ul.appendChild(li);
+    });
+    card.appendChild(ul);
+    var b = el("button","btn", "진단 시작하기 <span aria-hidden='true'>→</span>");
+    b.type = "button";
+    b.addEventListener("click", function(){
+      st.step = "quiz"; st.idx = 0; st.answers = []; st.result = null;
+      render(cfg.key);
+      host.scrollIntoView({block:"start", behavior:"smooth"});
+    });
+    card.appendChild(b);
+    card.appendChild(el("p","hint","결과는 기기 안에서 계산됩니다 · 개인정보 수집 없음"));
+    host.appendChild(card);
+  }
+
+  function renderQuiz(cfg, st, host){
+    var q = cfg.questions[st.idx], total = cfg.questions.length;
+    var card = el("div","card fade");
+
+    var prog = el("div","prog");
+    var row = el("div","row");
+    row.appendChild(el("span",null, esc(q.dim)));
+    row.appendChild(el("b",null, (st.idx+1) + " / " + total));
+    prog.appendChild(row);
+    var bar = el("div","bar");
+    var fill = el("i"); fill.style.width = Math.round(st.idx/total*100) + "%";
+    bar.appendChild(fill); prog.appendChild(bar);
+    card.appendChild(prog);
+
+    card.appendChild(el("div","qno", "Q" + (st.idx+1)));
+    card.appendChild(el("div","q", esc(q.q)));
+
+    var opts = el("div","opts");
+    q.opts.forEach(function(o, i){
+      var btn = el("button","opt");
+      btn.type = "button";
+      btn.appendChild(el("span","k", "ABCD"[i]));
+      btn.appendChild(el("span",null, esc(o.t)));
+      if (st.answers[st.idx] === i) btn.classList.add("sel");
+      btn.addEventListener("click", function(){
+        st.answers[st.idx] = i;
+        var all = opts.querySelectorAll(".opt");
+        for (var k = 0; k < all.length; k++) all[k].classList.remove("sel");
+        btn.classList.add("sel");
+        setTimeout(function(){ advance(cfg, st); }, 170);
+      });
+      opts.appendChild(btn);
+    });
+    card.appendChild(opts);
+
+    if (st.idx > 0){
+      var nav = el("div","navrow");
+      var back = el("button","btn ghost","← 이전");
+      back.type = "button";
+      back.addEventListener("click", function(){ st.idx--; render(cfg.key); });
+      nav.appendChild(back);
+      card.appendChild(nav);
+    }
+    host.appendChild(card);
+  }
+
+  function advance(cfg, st){
+    if (st.idx < cfg.questions.length - 1){
+      st.idx++;
+      render(cfg.key);
+    } else {
+      st.result = compute(cfg, st.answers);
+      st.step = "result";
+      render(cfg.key);
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+  }
+
+  function renderResult(cfg, st, host){
+    var r = st.result, stage = stageFor(cfg, r.score);
+    var card = el("div","card fade");
+
+    /* 점수 */
+    var wrap = el("div","scorewrap");
+    var ring = el("div","ring");
+    var R = 62, C = 2 * Math.PI * R;
+    ring.innerHTML =
+      '<svg viewBox="0 0 150 150" aria-hidden="true">' +
+        '<defs><linearGradient id="g-'+cfg.key+'" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0%" stop-color="#1e40af"/><stop offset="100%" stop-color="#0ea5b7"/>' +
+        '</linearGradient></defs>' +
+        '<circle cx="75" cy="75" r="'+R+'" fill="none" stroke="#e9edf5" stroke-width="13"/>' +
+        '<circle id="ring-'+cfg.key+'" cx="75" cy="75" r="'+R+'" fill="none" stroke="url(#g-'+cfg.key+')" ' +
+          'stroke-width="13" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" ' +
+          'stroke-dashoffset="'+C.toFixed(1)+'"/>' +
+      '</svg>' +
+      '<div class="val"><b>'+r.score+'</b><small>/ 100 · '+esc(cfg.scoreLabel)+'</small></div>';
+    wrap.appendChild(ring);
+    var band = el("div","band "+r.band.cls, "● " + esc(r.band.label));
+    wrap.appendChild(band);
+    wrap.appendChild(el("p","bandnote", esc(r.band.note)));
+    card.appendChild(wrap);
+
+    /* 강점 */
+    card.appendChild(el("h2","sec","지금 강한 부분"));
+    if (r.strengths.length){
+      var chips = el("div","chips");
+      r.strengths.forEach(function(d){
+        chips.appendChild(el("span","chip","✓ " + esc(d.dim)));
+      });
+      card.appendChild(chips);
+    } else {
+      card.appendChild(el("p","bandnote","아직 뚜렷한 강점 구간이 없습니다. 아래 보완 포인트 1번부터 하나씩 채우면 점수가 가장 빠르게 올라갑니다."));
+    }
+
+    /* 보완 포인트 3 */
+    var high = r.score >= 85;
+    card.appendChild(el("h2","sec", high ? "마무리로 점검할 3가지" : "먼저 보완할 3가지"));
+    var box = el("div",null);
+    if (high){
+      stage.todo.forEach(function(t, i){
+        var row = el("div","fix fix-ok");
+        row.appendChild(el("span","n", String(i+1)));
+        var body = el("div");
+        body.appendChild(el("b",null, esc(t)));
+        body.appendChild(el("p",null, esc(i === 0 ? "이 3가지만 확인하면 제출 가능한 상태입니다." : "")));
+        row.appendChild(body);
+        box.appendChild(row);
+      });
+    } else {
+      r.fixes.forEach(function(d, i){
+        var row = el("div","fix");
+        row.appendChild(el("span","n", String(i+1)));
+        var body = el("div");
+        var text = (cfg.key === "startup" && cfg.risks[d.dim]) ? cfg.risks[d.dim] : d.tip;
+        var head = d.dim + (d.s <= 1 ? " · " + d.tag : "");
+        body.appendChild(el("b",null, esc(head)));
+        body.appendChild(el("p",null, esc(text)));
+        row.appendChild(body);
+        box.appendChild(row);
+      });
+    }
+    card.appendChild(box);
+
+    /* 항목별 점수 */
+    card.appendChild(el("h2","sec","항목별 점수"));
+    var bars = el("div","bars");
+    r.dims.forEach(function(d){
+      var cls = d.s >= 3 ? " hi" : (d.s <= 1 ? " lo" : "");
+      var row = el("div","brow"+cls);
+      row.appendChild(el("span",null, esc(d.dim)));
+      row.appendChild(el("em",null, d.s + " / 3"));
+      var tr = el("div","track");
+      var i2 = el("i"); i2.style.width = Math.round(d.s/3*100) + "%";
+      tr.appendChild(i2); row.appendChild(tr);
+      bars.appendChild(row);
+    });
+    card.appendChild(bars);
+
+    /* 추천 단계 */
+    card.appendChild(el("h2","sec","추천 코칭 단계"));
+    var stg = el("div","stage");
+    stg.appendChild(el("div","tag","추천 시작점 · " + esc(stage.step)));
+    stg.appendChild(el("h3",null, esc(stage.name)));
+    stg.appendChild(el("p",null, esc(stage.desc)));
+    var ul = el("ul");
+    stage.todo.forEach(function(t){ ul.appendChild(el("li",null, esc(t))); });
+    stg.appendChild(ul);
+    var meta = el("div","meta");
+    meta.appendChild(el("span",null, esc(stage.rounds)));
+    meta.appendChild(el("span",null, "대면·비대면 모두 가능"));
+    meta.appendChild(el("span",null, "진단 결과 기반"));
+    stg.appendChild(meta);
+    card.appendChild(stg);
+
+    /* CTA */
+    var cta = el("div","cta");
+    cta.appendChild(el("h3",null,"이 결과로 바로 상담하기"));
+    cta.appendChild(el("p",null,"아래 버튼을 누르면 진단 요약이 복사됩니다. 당근 채팅·크몽·숨고 메시지에 붙여넣어 보내주세요."));
+    var copyBtn = el("button","btn copy","📋 진단 결과 복사해서 상담 보내기");
+    copyBtn.type = "button";
+    var fb = el("div","fallback");
+    var ta = el("textarea");
+    ta.setAttribute("readonly","true");
+    var fbP = el("p",null,"자동 복사가 막혀 있어요. 위 내용을 길게 눌러 전체 선택 → 복사한 뒤 채팅에 붙여넣어 주세요.");
+    fb.appendChild(ta); fb.appendChild(fbP);
+    var summaryText = function(){ return buildSummary(cfg, st, stage); };
+    copyBtn.addEventListener("click", function(){
+      var text = summaryText();
+      copyText(text).then(function(ok){
+        if (ok){
+          copyBtn.innerHTML = "✓ 복사했어요! 채팅에 붙여넣기 하세요";
+          toast("진단 결과를 복사했어요. 채팅창에 붙여넣어 주세요.");
+          setTimeout(function(){ copyBtn.innerHTML = "📋 진단 결과 복사해서 상담 보내기"; }, 3200);
+        } else {
+          ta.value = text;
+          fb.classList.add("show");
+          ta.focus(); ta.select();
+          toast("복사가 막혀 있어요. 아래 내용을 길게 눌러 복사해 주세요.");
+        }
+      });
+    });
+    cta.appendChild(copyBtn);
+    cta.appendChild(fb);
+    var again = el("button","btn ghost","다시 진단하기");
+    again.type = "button";
+    again.addEventListener("click", function(){
+      st.step = "intro"; st.idx = 0; st.answers = []; st.result = null; st.pickedIdx = null;
+      render(cfg.key);
+      window.scrollTo({top:0, behavior:"smooth"});
+    });
+    cta.appendChild(again);
+    card.appendChild(cta);
+
+    host.appendChild(card);
+
+    /* 링 애니메이션 */
+    var ringEl = document.getElementById("ring-" + cfg.key);
+    if (ringEl){
+      var target = C - (C * r.score / 100);
+      if (r.score <= 0){ ringEl.style.opacity = "0"; }
+      requestAnimationFrame(function(){
+        setTimeout(function(){ ringEl.style.transition = "stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1), opacity .2s"; ringEl.style.strokeDashoffset = target; }, 60);
+      });
+    }
+  }
+
+  /* ---------- 복사용 요약 ---------- */
+  function buildSummary(cfg, st, stage){
+    var r = st.result;
+    var lines = [];
+    lines.push("[1분 진단 결과] " + (cfg.key === "career" ? "진로·학생부·자소서" : "정부지원사업 사업계획서(PSST)"));
+    lines.push("준비도: " + r.score + "점 / 100 (" + r.band.label + ")");
+    if (r.strengths.length){
+      lines.push("강점: " + r.strengths.map(function(d){ return d.dim; }).join(", "));
+    } else {
+      lines.push("강점: (지금은 보완 구간)");
+    }
+    lines.push(r.score >= 85 ? "마무리 점검:" : "보완 포인트:");
+    if (r.score >= 85){
+      stage.todo.forEach(function(t, i){ lines.push(" " + (i+1) + ". " + t); });
+    } else {
+      r.asc.slice(0,3).forEach(function(d, i){
+        lines.push(" " + (i+1) + ". " + d.dim + (d.s <= 1 ? " — " + d.tag : ""));
+      });
+    }
+    lines.push("추천 코칭: " + stage.step + " " + stage.name + " (" + stage.rounds + ")");
+    lines.push("");
+    lines.push("위 진단 결과로 상담 가능할까요? 다음 단계를 같이 정리해 주세요.");
+    lines.push("— 오광호 · (주)와투비에듀 캠프 총괄 팀장");
+    return lines.join("\n");
+  }
+
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text){
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly","");
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.left = "0";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){ return false; }
+  }
+
+  /* ---------- 탭 ---------- */
+  function selectTab(key, silent){
+    active = key;
+    ["career","startup"].forEach(function(k){
+      var btn = document.getElementById("tab-" + k);
+      var panel = root[k];
+      var on = (k === key);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+      panel.hidden = !on;
+    });
+    if (!root[key].dataset.rendered){
+      render(key);
+      root[key].dataset.rendered = "1";
+    }
+    if (!silent){
+      try { history.replaceState(null, "", key === "startup" ? "#psst" : "#career"); } catch(e){}
+    }
+  }
+
+  document.querySelectorAll(".tabs button").forEach(function(btn){
+    btn.addEventListener("click", function(){ selectTab(btn.dataset.tab); });
+  });
+
+  var initial = (location.hash || "").toLowerCase();
+  selectTab(initial === "#psst" || initial === "#startup" ? "startup" : "career", true);
+  window.addEventListener("hashchange", function(){
+    var h = (location.hash || "").toLowerCase();
+    selectTab(h === "#psst" || h === "#startup" ? "startup" : "career", true);
+  });
+})();
+</script>
+</body>
+</html>
