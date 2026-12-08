@@ -187,6 +187,11 @@
     opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;max-width:88vw;text-align:center}
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
+  @media (max-width:360px){
+    .tabs button{font-size:11px;min-height:44px;padding:4px 4px}
+    h1.title{font-size:20px}
+    .q{font-size:16.5px}
+  }
   .fade{animation:fade .26s ease both}
   @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
