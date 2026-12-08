@@ -477,10 +477,12 @@
     }
     var asc = dims.slice().sort(function(a,b){ return (a.s - b.s) || (a.i - b.i); });
     var desc = dims.slice().sort(function(a,b){ return b.s - a.s; });
+    var fixes = asc.filter(function(d){ return d.s < 3; }).slice(0, 3);
+    if (!fixes.length) fixes = asc.slice(0, 3);
     return {
       score: score, total: total, max: max, band: band, dims: dims, asc: asc, desc: desc,
-      strengths: desc.filter(function(d){ return d.s >= 2; }).slice(0,2),
-      fixes: asc.slice(0,3)
+      strengths: desc.filter(function(d){ return d.s >= 3; }).slice(0, 2),
+      fixes: fixes
     };
   }
 
@@ -623,7 +625,7 @@
 
     /* 보완 포인트 3 */
     var high = r.score >= 85;
-    card.appendChild(el("h2","sec", high ? "마무리로 점검할 3가지" : "먼저 보완할 3가지"));
+    card.appendChild(el("h2","sec", high ? "마무리로 점검할 3가지" : ("먼저 보완할 " + r.fixes.length + "가지")));
     var box = el("div",null);
     if (high){
       (cfg.finalChecks || stage.todo).forEach(function(t, i){
@@ -641,7 +643,7 @@
         row.appendChild(el("span","n", String(i+1)));
         var body = el("div");
         var text = (cfg.key === "startup" && cfg.risks[d.dim]) ? cfg.risks[d.dim] : d.tip;
-        var head = d.dim + (d.s <= 1 ? " · " + d.tag : "");
+        var head = d.dim + " · " + d.tag;
         body.appendChild(el("b",null, esc(head)));
         body.appendChild(el("p",null, esc(text)));
         row.appendChild(body);
@@ -748,11 +750,11 @@
     if (r.score >= 85){
       (cfg.finalChecks || stage.todo).forEach(function(t, i){ lines.push(" " + (i+1) + ". " + t); });
     } else {
-      r.asc.slice(0,3).forEach(function(d, i){
-        lines.push(" " + (i+1) + ". " + d.dim + (d.s <= 1 ? " — " + d.tag : ""));
+      r.fixes.forEach(function(d, i){
+        lines.push(" " + (i+1) + ". " + d.dim + " — " + d.tag);
       });
     }
-    lines.push("추천 코칭: " + stage.step + " " + stage.name + " (" + stage.rounds + ")");
+    lines.push("추천 코칭: " + stage.step + " · " + stage.name + " (" + stage.rounds + ")");
     lines.push("");
     lines.push("위 진단 결과로 상담 가능할까요? 다음 단계를 같이 정리해 주세요.");
     lines.push("— 오광호 · (주)와투비에듀 캠프 총괄 팀장");
